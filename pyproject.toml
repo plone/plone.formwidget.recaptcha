@@ -4,7 +4,85 @@
 [build-system]
 requires = ["setuptools>=68.2,<83", "wheel"]
 
+# START-MARKER-MANUAL-CONFIG
+# Anything from here until END-MARKER-MANUAL-CONFIG
+# will be kept by plone.meta
 
+[project]
+name = "plone.formwidget.recaptcha"
+version = "4.0.1.dev0"
+description = "ReCaptcha widget for Plone."
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.2",
+    "Framework :: Plone :: 6.3",
+    "Framework :: Plone :: Addon",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+license = "GPL-2.0-only"
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Timo Stollenwerk - Plone Foundation",email = "plone-developers@lists.sourceforge.net"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "plone-developers@lists.sourceforge.net"},
+]
+dependencies = [
+    "Acquisition",
+    "Products.CMFCore",
+    "Zope",
+    "plone.app.registry",
+    "plone.base",
+    "plone.registry",
+    "plone.restapi",
+    "plone.supermodel",
+    "plone.z3cform",
+    "z3c.form",
+    "zope.annotation",
+    "zope.component",
+    "zope.i18nmessageid ",
+    "zope.interface",
+    "zope.publisher",
+    "zope.schema",
+]
+keywords = [
+    "plone",
+    "discussion",
+    "plone.app.discussion",
+    "spam",
+    "captcha",
+    "recaptcha",
+]
+
+[project.entry-points."plone.autoinclude.plugin"]
+target = "plone"
+
+[project.optional-dependencies]
+test = [
+    "plone.api",
+    "plone.app.testing",
+    "plone.browserlayer",
+    "plone.testing",
+]
+
+[project.urls]
+PyPI = "https://pypi.python.org/pypi/plone.formwidget.recaptcha"
+Source = "https://github.com/plone/plone.formwidget.recaptcha"
+Issues = "https://github.com/plone/plone.formwidget.recaptcha/issues"
+Changelog = "https://github.com/plone/plone.formwidget.recaptcha/blob/master/CHANGES.rst"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CONTRIBUTORS.rst", "CHANGES.rst"]}
+# END-MARKER-MANUAL-CONFIG
 
 [tool.towncrier]
 directory = "news/"
